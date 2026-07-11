@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
+import { Text } from 'react-native';
 
 import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
@@ -24,10 +25,24 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="estudos"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Estudos',
+          tabBarIcon: () => <Text style={{ fontSize: 22 }}>📚</Text>,
+        }}
+      />
+      <Tabs.Screen
+        name="workandtravel"
+        options={{
+          title: 'W&T',
+          tabBarIcon: () => <Text style={{ fontSize: 22 }}>✈️</Text>,
+        }}
+      />
+      <Tabs.Screen
+        name="highschool"
+        options={{
+          title: 'High School',
+          tabBarIcon: () => <Text style={{ fontSize: 22 }}>🎓</Text>,
         }}
       />
     </Tabs>

@@ -1,11 +1,29 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Link } from 'expo-router';
+import { StyleSheet } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+
+type ProgramCardProps = {
+  href: '/estudos' | '/workandtravel' | '/highschool';
+  title: string;
+  description: string;
+};
+
+function ProgramCard({ href, title, description }: ProgramCardProps) {
+  return (
+    <ThemedView style={styles.card}>
+      <Link href={href} asChild>
+        <ThemedText type="subtitle" style={styles.cardTitle}>
+          {title} →
+        </ThemedText>
+      </Link>
+      <ThemedText style={styles.cardDescription}>{description}</ThemedText>
+    </ThemedView>
+  );
+}
 
 export default function HomeScreen() {
   return (
@@ -13,67 +31,37 @@ export default function HomeScreen() {
       headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
       headerImage={
         <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
+          source={require('@/assets/images/intercãmbio-foto.jpeg')}
+          style={styles.headerImage}
+          contentFit="cover"
         />
-      }>
+}
+    >
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
+        <ThemedText type="title">InterTrack - Bem Vindo!</ThemedText>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
+      <ThemedText style={styles.subtitle}>
+        Escolha o programa de intercâmbio que combina com você:
+      </ThemedText>
+
+      <ProgramCard
+        href="/estudos"
+        title="Estudos / Cultura"
+        description="O objetivo principal é aprender ou aperfeiçoar uma habilidade enquanto estuda e convive com a comunidade local."
+      />
+
+      <ProgramCard
+        href="/workandtravel"
+        title="Work and Travel"
+        description="Um intercâmbio de férias voltado para estudantes universitários trabalharem legalmente nos Estados Unidos durante as férias da faculdade."
+      />
+
+      <ProgramCard
+        href="/highschool"
+        title="Highschool"
+        description="Um intercâmbio para jovens de 14 a 18 anos cursando o ensino médio. O estudante mora com uma família local ou em alojamento, frequentando as aulas como um aluno nativo."
+      />
     </ParallaxScrollView>
   );
 }
@@ -83,16 +71,29 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
     marginBottom: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  subtitle: {
+    marginBottom: 16,
+    opacity: 0.7,
   },
-});
+  card: {
+    gap: 6,
+    marginBottom: 16,
+    padding: 14,
+    borderRadius: 12,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#ccc',
+  },
+  cardTitle: {
+    color: '#4A90D9',
+  },
+  cardDescription: {
+    lineHeight: 20,
+    opacity: 0.85,
+  },
+  headerImage: {
+    width: '100%',
+    height: '100%',
+  }}
+);

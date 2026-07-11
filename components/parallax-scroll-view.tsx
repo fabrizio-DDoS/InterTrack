@@ -76,4 +76,33 @@ const styles = StyleSheet.create({
     gap: 16,
     overflow: 'hidden',
   },
+  titleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 8,
+  },
+  subtitle: {
+    marginBottom: 16,
+    opacity: 0.7,
+  },
+  card: {
+    gap: 6,
+    marginBottom: 16,
+    padding: 14,
+    borderRadius: 12,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#ccc',
+  },
+  cardTitle: {
+    color: '#4A90D9',
+  },
+  cardDescription: {
+    lineHeight: 20,
+    opacity: 0.85,
+  },
+  headerImage: {
+    width: '100%',
+    height: '100%',
+  }
 });
