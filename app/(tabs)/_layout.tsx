@@ -45,6 +45,12 @@ export default function TabLayout() {
           tabBarIcon: () => <Text style={{ fontSize: 22 }}>🎓</Text>,
         }}
       />
+      <Tabs.Screen
+        name="WT"
+        options={{
+          href: null, // esconde da tab bar, mas a rota continua funcionando
+        }}
+      />
     </Tabs>
   );
 }

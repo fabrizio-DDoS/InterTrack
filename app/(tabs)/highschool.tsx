@@ -4,6 +4,27 @@ import { ScrollView, StyleSheet } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 
+
+type ProgramCardProps = {
+  href: '/EST/custos' | '/index';
+  title: string;
+  description: string;
+};
+
+function ProgramCard({ href, title, description }: ProgramCardProps) {
+  return (
+    <ThemedView style={styles.card}>
+      <Link href={href} asChild>
+        <ThemedText type="subtitle" style={styles.cardTitle}>
+          {title} →
+        </ThemedText>
+      </Link>
+      <ThemedText style={styles.cardDescription}>{description}</ThemedText>
+    </ThemedView>
+  );
+}
+
+
 export default function HighSchoolScreen() {
   return (
     <ThemedView style={styles.container}>
@@ -14,6 +35,12 @@ export default function HighSchoolScreen() {
         <ThemedText type="title" style={styles.title}>
           High School
         </ThemedText>
+
+        <ProgramCard
+          href="/HIGH/instrucoes"
+          title="É esse!"
+          description="entrar no intercâmbio."
+        />
 
         <ThemedText style={styles.intro}>
           Programa voltado para jovens de 14 a 18 anos que querem cursar um
@@ -123,13 +150,23 @@ export default function HighSchoolScreen() {
           a duração do programa.
         </ThemedText>
 
-        <Link href="/" dismissTo style={styles.link}>
-          <ThemedText type="link">Quero fazer ESSE!</ThemedText>
-        </Link>
+        <ProgramCard
+          href="/HIGH/instrucoes"
+          title="É esse!"
+          description="entrar no intercâmbio."
+        />
+
+        <ProgramCard
+          href="/"
+          title="Não é pra mim"
+          description="Voltar pra página principal"
+        />
+
       </ScrollView>
     </ThemedView>
   );
 }
+
 
 const styles = StyleSheet.create({
   container: {
@@ -162,4 +199,33 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     alignSelf: 'center',
   },
+  titleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 8,
+  },
+  subtitle: {
+    marginBottom: 16,
+    opacity: 0.7,
+  },
+  card: {
+    gap: 6,
+    marginBottom: 16,
+    padding: 14,
+    borderRadius: 12,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#ccc',
+  },
+  cardTitle: {
+    color: '#4A90D9',
+  },
+  cardDescription: {
+    lineHeight: 20,
+    opacity: 0.85,
+  },
+  headerImage: {
+    width: '100%',
+    height: '100%',
+  }
 });
