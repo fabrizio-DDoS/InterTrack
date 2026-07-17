@@ -2,6 +2,8 @@
 
 App mobile feito para acompanhar toda a jornada de quem vai fazer um intercâmbio — desde o planejamento financeiro até a troca de experiências com outros participantes. Cobre três tipos de programa: **Estudos/Cultura**, **Work and Travel** e **High School**.
 
+APK já disponivel: https://expo.dev/accounts/fabriziommoura/projects/InterTrack/builds/f707e3dd-78f0-4bbe-a20f-343294f2a97e
+
 ## ✨ Funcionalidades
 
 ### Tela inicial
